@@ -1,6 +1,6 @@
 beautiflowers = {}
-local mpath = minetest.get_modpath("beautiflowers")
-local pot = minetest.get_modpath("flowerpot")
+local mpath = core.get_modpath("beautiflowers")
+local pot = core.get_modpath("flowerpot")
 
 beautiflowers.flowers ={
 
@@ -113,7 +113,7 @@ for i = 1, #flowers do
 	local name, dye, box = unpack(flowers[i])
     local desc = unpack(name:split("_"))
 
-    minetest.register_node("beautiflowers:"..name, {
+    core.register_node("beautiflowers:"..name, {
 	    description = "Beauty "..desc,
 	    drawtype = "plantlike",
 	    waving = 1,
@@ -133,7 +133,7 @@ for i = 1, #flowers do
 	    },
     })
 
-    minetest.register_craft({
+    core.register_craft({
 	    output = "dye:"..dye.." 4",
 	    recipe = {
 		    {"beautiflowers:"..name}
@@ -152,7 +152,7 @@ local function register_azalea()
         local node_name = "beautiflowers:azalea" .. (name ~= "" and "_" .. name or "")
         local texture = "azalea" .. (name ~= "" and "_" .. name or "") .. ".png"
         
-        minetest.register_node(node_name, {
+        core.register_node(node_name, {
             paramtype = "light",
             drawtype = "mesh",
             mesh = "azalea.obj",
