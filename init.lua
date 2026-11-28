@@ -167,4 +167,4 @@ end
 register_azalea()
 
 dofile(mpath .. "/mapgen.lua")
-dofile(mpath .. "/spread.lua")
+core.log("Beautiflowers Loaded")
